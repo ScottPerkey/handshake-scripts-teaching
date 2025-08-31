@@ -1,0 +1,34 @@
+Tools you need for pwnagotchi (arch):
+	
+	sudo pacman -S aircrack-ng
+	sudo pacman -S hcxtools
+	sudo pacman -S hashcat
+
+Tools you need for pwnagotchi (debian):
+	
+	sudo apt-get install hashcat-nvidia
+	sudo apt-get install hcxtools
+	sudo apt-get install aircrack-ng (if on kali its pre installed myboy
+
+Commands to run to enable the h2000  to be readable:
+
+	-------------------------------------------------------------------
+	aircrack-ng -as -b (bssid) -w (disctionary list) (cap or pcap file)
+
+	CONSIDERATIONS:     Length between five and eight characters
+   	Always starts with a capital letter
+    	Always ends with a number
+    	The characters in the middle are either lower or upper case    
+	{if we are talking about hypbird hashcat attacks}
+	-------------------------------------------------------------------
+
+	hcxpcapngtool *.pcap -o candidates.hc22000 -E essid.wordlist
+
+	hashcat -m 22000 candidates.hc22000 /usr/share/doc/hashcat-data/examples/example.dict {or whatever you wanna use}
+
+	hashcat -m 22000 candidates.hc22000 rockyou.txt  essid.wordlist -r /usr/share/hashcat/rules/T0XlC.rule
+
+	hashcat -m 22000 candidates.hc22000 --show
+
+After this I think just use every rule set tbh (well just use this and see what happens )
+Make sure to pop the script first tho.
